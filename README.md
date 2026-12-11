@@ -124,6 +124,7 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 - 📅 每周一自动更新(想改时间:编辑 `.github/workflows/sync.yml` 里的 cron 那行)
 - 🎬 每张卡片有 **我的稿** 按钮:AI 已经把这条爆款改写成**你的语气**的口播稿,点一下复制就能拍(怎么调语气见下面)
 - ➕ 加/停竞对:Supabase → Table Editor → `competitors` 表加一行(active 打勾)或取消勾
+- 📘 加 Facebook 竞对:同样加一行,`tracker` 填 `FB`,`username` 填专页名或专页网址(例:`facebook.com/nike` 或 `nike`)。每周一和 IG 一起抓,网页上 Tracker 选「FB 竞对」就能单独看。⚠️ 只能抓公开的**专页**(Page),个人号和私人社团抓不到;FB 也是 Apify 按条收费,会多一点费用
 - 🤖 系统每周自动推荐相关账号进 competitors(active 未勾),觉得好就勾
 - 💰 费用:Apify 免费方案每月自带 $5 额度(不用绑卡),7 个竞对实测约 $1.1/月,一般用不完
 

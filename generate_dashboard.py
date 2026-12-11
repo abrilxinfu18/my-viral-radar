@@ -5,7 +5,8 @@ Viral Posts Dashboard Generator
 Pulls the posts table from Supabase and bakes a static dashboard into
 docs/index.html for GitHub Pages.
 
-- Videos play inline via Instagram's official /embed/ iframe (never expires).
+- Videos play inline via Instagram's official /embed/ iframe (never expires);
+  Facebook posts use Facebook's official plugins/post.php / video.php embed.
 - Status writes go straight to Supabase from the browser using the anon key
   (baked into the page). RLS + a column-level grant limit anon to updating
   the status column only, so the key is safe to publish — no login needed.
@@ -27,7 +28,7 @@ SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "")  # public key, baked
 # Falls back to sensible defaults so the page still builds before they're set.
 BRAND = os.environ.get("BRAND") or "爆款雷达"
 SYNC_DAY = os.environ.get("SYNC_DAY") or "每周"
-TRACKER_LABEL = {"IG": BRAND + " 竞对"}
+TRACKER_LABEL = {"IG": BRAND + " IG 竞对", "FB": BRAND + " FB 竞对"}
 STATUSES = ["未处理", "拍摄中", "已处理", "跳过"]
 
 # comment-bait CTA patterns — require an explicit gated keyword:
@@ -67,6 +68,9 @@ def _handle(name):
     """Normalise a competitor handle the way sync_content.py does, so the two
     scripts always agree on what '@Nike' and 'instagram.com/nike/' mean."""
     n = (name or "").strip()
+    if "facebook.com" in n or "fb.com" in n:
+        from sync_content import fb_handle
+        return fb_handle(n)
     if "instagram.com" in n:
         parts = [p for p in urllib.parse.urlparse(n).path.split("/") if p]
         if not parts or parts[0] in ("p", "reel", "reels", "stories", "tv"):
@@ -82,7 +86,7 @@ def fetch_active_handles(key):
     skips filtering, so a key problem or an older schema still builds the full
     dashboard instead of an empty one.
     """
-    url = f"{SUPABASE_URL}/rest/v1/competitors?select=username,active"
+    url = f"{SUPABASE_URL}/rest/v1/competitors?select=username,tracker,active"
     req = urllib.request.Request(url, headers={"apikey": key})
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
@@ -95,8 +99,9 @@ def fetch_active_handles(key):
         print("  WARNING: the competitors table is empty - "
               "showing every account that has posts")
         return None
-    return {h for h in (_handle(r.get("username"))
-                        for r in rows if r.get("active")) if h}
+    return {(r.get("tracker") or "IG", h)
+            for r in rows if r.get("active")
+            for h in [_handle(r.get("username"))] if h}
 
 
 def normalize(r):
@@ -110,6 +115,7 @@ def normalize(r):
     return {
         "id": post_id,
         "tracker": TRACKER_LABEL.get(r.get("tracker"), r.get("tracker") or "AI Competitors"),
+        "pf": r.get("tracker") or "IG",
         "competitor": r.get("competitor") or "",
         "caption": caption,
         "transcript": tr if tr not in ("(转录失败)", "(视频不可用)", "(无口播内容)") else "",
@@ -434,7 +440,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
   <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
 </main>
-<footer>数据来源 Supabase · __SYNC_DAY__自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<footer>数据来源 Supabase · __SYNC_DAY__自动更新 · 状态更改即时同步全团队 · 视频由 Instagram / Facebook 官方 embed 播放</footer>
 <div id="toast"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -474,8 +480,16 @@ function toast(msg, ok) {
 }
 
 // filters
-const comps = [...new Set(DATA.map(d => d.competitor))].sort();
-comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+// Competitor 下拉:按平台分组,每个账号一个选项(value = 平台:账号,IG 和 FB 同名也不会混)
+const PF_NAME = { FB: 'Facebook competitors', IG: 'Instagram competitors' };
+['FB', 'IG', ...new Set(DATA.map(d => d.pf).filter(p => p !== 'FB' && p !== 'IG'))].forEach(pf => {
+  const list = [...new Set(DATA.filter(d => d.pf === pf).map(d => d.competitor))].sort();
+  if (!list.length) return;
+  const g = document.createElement('optgroup'); g.label = PF_NAME[pf] || (pf + ' competitors');
+  const all = document.createElement('option'); all.value = pf + ':*'; all.textContent = '全部 ' + g.label; g.appendChild(all);
+  list.forEach(c => { const o = document.createElement('option'); o.value = pf + ':' + c; o.textContent = '@' + c; g.appendChild(o); });
+  $('fComp').appendChild(g);
+});
 [...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
 
 function matchQ(d) {
@@ -485,7 +499,7 @@ function matchQ(d) {
 
 function basePool() {
   const t = $('fTracker').value, c = $('fComp').value;
-  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || c === d.pf + ':*' || c === d.pf + ':' + d.competitor) && (!videoOnly || d.video)
     && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
 }
 
@@ -523,13 +537,28 @@ function renderTabs() {
   });
 }
 
+function profUrl(d) {
+  if (d.pf === 'FB') return /^\d+$/.test(d.competitor)
+    ? 'https://www.facebook.com/profile.php?id=' + d.competitor
+    : 'https://www.facebook.com/' + d.competitor + '/';
+  return 'https://www.instagram.com/' + d.competitor + '/';
+}
+function embedSrc(el) {
+  if (el.dataset.pf === 'FB') {
+    const kind = el.dataset.video === '1' ? 'video' : 'post';
+    return 'https://www.facebook.com/plugins/' + kind + '.php?href=' + encodeURIComponent(el.dataset.url)
+      + '&show_text=' + (kind === 'post' ? 'true' : 'false') + '&width=500';
+  }
+  return 'https://www.instagram.com/p/' + el.dataset.pid + '/embed/';
+}
+
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       const el = e.target, pid = el.dataset.pid;
       if (!el.querySelector('iframe')) {
         const f = document.createElement('iframe');
-        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.src = embedSrc(el);
         f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
         el.appendChild(f);
       }
@@ -578,11 +607,11 @@ function card(d, idx) {
   const hook = lines[0] || '';
   const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
   el.innerHTML = `
-    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="embed" data-pid="${d.id}" data-pf="${d.pf}" data-video="${d.video ? 1 : 0}" data-url="${esc(d.url)}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
     <div class="meta">
       <div class="row1">
         <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
-        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <a class="who" href="${profUrl(d)}" target="_blank">${d.pf === 'FB' ? '<span class="badge">FB</span>' : ''}@${d.competitor}</a>
         <span class="badge">${d.type || '-'}</span>
         ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
         ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
@@ -605,7 +634,7 @@ function card(d, idx) {
         ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
         ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
         <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
-        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开原帖">${I('ext')}</a></div>
     </div>`;
   const capEl = el.querySelector('.cap');
   const restTxt = lines.slice(1).join('\\n');
@@ -1004,8 +1033,8 @@ TEAM_TEMPLATE = """<!DOCTYPE html>
       <h3><svg class="ic"><use href="#i-user"/></svg>SOP-05 · 竞对名单管理(发现好账号就加进来)</h3>
       <ol>
         <li>打开 Supabase「<b>competitors</b>」表,加一行</li>
-        <li><b>Username</b>:贴账号名或 IG <b>主页</b>链接都行(带 ?igsh= 参数没关系;不要贴帖子链接)</li>
-        <li><b>Tracker</b>:选 IG Competitors 或 AI Competitors</li>
+        <li><b>Username</b>:贴账号名或 IG / FB <b>主页</b>链接都行(带 ?igsh= 参数没关系;不要贴帖子链接)</li>
+        <li><b>Tracker</b>:Instagram 账号填 <b>IG</b>,Facebook 专页填 <b>FB</b></li>
         <li><b>Active</b>:打勾✅ — <b>没勾不会抓</b></li>
         <li>每周一自动生效;停止追踪 = 取消勾,不用删行</li>
       </ol>
@@ -1050,6 +1079,12 @@ document.getElementById('updated').textContent = '数据更新于 __UPDATED__';
 const $ = id => document.getElementById(id);
 const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function profUrl(d) {
+  if (d.pf === 'FB') return /^\d+$/.test(d.competitor)
+    ? 'https://www.facebook.com/profile.php?id=' + d.competitor
+    : 'https://www.facebook.com/' + d.competitor + '/';
+  return 'https://www.instagram.com/' + d.competitor + '/';
+}
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
 const getKey = () => ANON;  // anon key is baked in — safe, can only change status
 const firstLine = c => ((c || '').split('\\n').map(l => l.trim()).filter(Boolean)[0] || '(无文案)');
@@ -1160,7 +1195,7 @@ function renderWork() {
   if (!shoot.length) sl.innerHTML = '<div class="none">队列是空的 — Marketer 去爆款雷达挑几条拖进「拍摄中」</div>';
   shoot.forEach(d => {
     const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = '<a class="who2" href="https://www.instagram.com/' + d.competitor + '/" target="_blank">@' + esc(d.competitor) + '</a>'
+    r.innerHTML = '<a class="who2" href="' + profUrl(d) + '" target="_blank">' + (d.pf === 'FB' ? 'FB ' : '') + '@' + esc(d.competitor) + '</a>'
       + ((d.x || 0) >= 2 ? '<span class="xb">×' + d.x + '</span>' : '')
       + '<span class="hookline">' + esc(firstLine(d.caption)) + '</span>'
       + '<a class="pill" href="' + d.url + '" target="_blank">' + I('ext') + '原帖</a>'
@@ -1178,7 +1213,7 @@ function renderWork() {
   picks.forEach(d => {
     const r = document.createElement('div'); r.className = 'row';
     r.innerHTML = '<span class="xb">×' + d.x + '</span>'
-      + '<a class="who2" href="https://www.instagram.com/' + d.competitor + '/" target="_blank">@' + esc(d.competitor) + '</a>'
+      + '<a class="who2" href="' + profUrl(d) + '" target="_blank">' + (d.pf === 'FB' ? 'FB ' : '') + '@' + esc(d.competitor) + '</a>'
       + '<span class="hookline">' + esc(firstLine(d.caption))
       + '<small>🔥' + d.score + ' · ER ' + d.er + '% · 💬' + fmt(d.comments) + '</small></span>'
       + '<a class="pill" href="' + d.url + '" target="_blank">' + I('ext') + '原帖</a>'
@@ -1273,9 +1308,9 @@ def main():
     # later brings the whole history with it.
     active = fetch_active_handles(svc)
     if active is not None:
-        kept = [p for p in unique if _handle(p["competitor"]) in active]
-        dropped = sorted({p["competitor"] for p in unique
-                          if _handle(p["competitor"]) not in active})
+        kept = [p for p in unique if (p["pf"], _handle(p["competitor"])) in active]
+        dropped = sorted({p["pf"] + " @" + p["competitor"] for p in unique
+                          if (p["pf"], _handle(p["competitor"])) not in active})
         if kept:
             if dropped:
                 print("  hidden (active not ticked): " + ", ".join(dropped))
@@ -1289,9 +1324,9 @@ def main():
     import statistics
     by_comp = {}
     for p in unique:
-        by_comp.setdefault(p["competitor"], []).append(p["score"] or 0)
+        by_comp.setdefault((p["pf"], p["competitor"]), []).append(p["score"] or 0)
     for p in unique:
-        scores = [s for s in by_comp[p["competitor"]] if s > 0]
+        scores = [s for s in by_comp[(p["pf"], p["competitor"])] if s > 0]
         med = statistics.median(scores) if len(scores) >= 3 else 0
         p["x"] = round((p["score"] or 0) / med, 1) if med > 0 else 0
 
