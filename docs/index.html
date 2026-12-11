@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>QQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>QQ<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DfI7WwUASuR", "tracker": "QQ 竞对", "competitor": "janssecret.co", "caption": "心酸...😔 \n\n#janssecret #PearlJewelry #珍珠 #bukitjalil珍珠工作室", "transcript": "", "brk": "Hook类型: 痛点直击 / 情感共鸣\n结构: 情感低谷引发好奇 → 展示原创珍珠细节 → 呼吁情感共鸣与支持\n为什么火: 用“心酸”的情绪化文案制造悬念，结合精致的原创手作珍珠吸引同理心。\n改编角度: 讲述一人经营原创饰品的心酸与坚持，展示RM2500高客单珍珠背后的匠心，吸引40岁高层女性。", "my": "买珍珠耳环，真的不用花到 RM2500。\n\n很多人以为，买原创设计的首饰，就要花大钱，或者担心跟别人撞款。\n\n其实不是这样的，真正耐看的款式，细节到位就可以了，不需要花大钱。\n\n今天分享三个挑选饰品的小方法。\n\n第一点，看它的细节。每一款的感觉都不一样的，细节耐看，戴上去才有那个 feel。\n\n第二点，选不撞款的。我是一个没有团队、主要靠自己经营的原创设计师，每一件作品仅设计一件绝不雷同，这样戴出去才真的属于你。\n\n第三点，看你的需求。如果你喜欢珍珠，普通设计是 RM88，精致的珍珠耳环是 RM288，不用盲目去选最贵的。\n\n有一个40到45岁的女高层客户，她的1个女儿看到模特儿分享我的作品，她就来找我下单，买了以后就成为了我的粉丝。\n\n以前总觉得，买饰品很难选，不知道哪个适合自己，常常纠结很久。\n\n现在慢慢来，挑一件你自己就能启动的事，拍照不用谁同意，写字不用谁批准。\n\n喜欢的话，可以私信我，看看哪一款最适合你。\n\n慢慢来，是成年人难得的底气。", "tags": "janssecret, PearlJewelry, 珍珠, bukitjalil珍珠工作室", "bait": false, "type": "Video", "likes": 26, "comments": 6, "er": 1.4, "followers": 2293, "date": "2026-10-31", "url": "https://www.instagram.com/p/DfI7WwUASuR/", "video": true, "ratio": 0, "score": 1.92, "status": "未处理", "x": 1.3}, {"id": "DfRdRf1Izzd", "tracker": "QQ 竞对", "competitor": "janssecret.co", "caption": "POV: 你是珍珠店的小助理 🤍\n\n今天的客人，定制了一条双层 Baby 珠。\n大多数只能做到天女等级 Top 3%，\n而她的这一条，是仙女等级 Top 1% ✨\n\n帮她戴上的那一刻，\n她笑了，我们也笑了 🥹\n\n每一条珍珠，我们都希望你戴上的时候，\n是真的喜欢自己。\nEvery pearl, chosen like it’s for ourselves.\n\n🤍 想定制属于你的那一条？DM 我们\n📍 AURORA SOVO, Bukit Jalil KL｜每天 10am – 7pm\n\n#JANSSECRET #babypearl #定制珍珠 #珍珠项链 #pearljewelry", "transcript": "大家好你們可以先坐一下我剛剛叫梁雪有點像我比特斯期待嘛期待看到他的時刻緊張的時刻好點亮比上次你看的時候還亮好 現在我們要去怎樣好 比是的所以他為什麼會這麼像天女這幾個可能贈助也知道你要好施獎金給你一個好衣頭他就是跪在這裡通常正遠的還會比這麼有規矩的區分一個人頭壓跟主戲是比較像超級亮吵一下中槽可能會有一點還是要給你們講幸好快樂", "brk": "Hook类型: 身份共鸣\n结构: POV代入 → 展现极品珍珠定制 → 客户满意与品牌理念收尾\n为什么火: 用POV视角带入奢侈定制场景，以极品Top 1%稀缺性制造向往感。\n改编角度: 突出vJoie原创设计RM2500珍珠项链的独家稀缺性，结合女高层客户的定制喜悦与终身服务承诺。", "my": "有一个女儿，看到模特儿分享我的作品，她就来找我下单了。\n\n很多人以为，要买到特别好看的原创设计，一定要花很多钱，或者去很大间的高级店慢慢挑。\n\n其实不是，只要找到真正懂细节、每一款不撞款的原创设计师就可以了。\n\n我是一个没有团队、主要靠自己经营的原创设计师。今天分享三个平时用心做作品的小方法，慢慢来，把该做的做好。\n\n第一个方法，认真对待每一位客户。花时间去听听大家想要什么感觉，哪怕是一条 RM288 的珍珠耳环、戒指或吊坠，或者 RM2500 的珍珠项链，细节都要很耐看，戴上去特别有感觉。\n\n第二个方法，每一件作品仅设计一件，绝不雷同。拍照不用谁同意，写字不用谁批准，不用去复制别人的样子，用心做好自己的原创设计，这样挑出来的作品，才真的属于你。\n\n第三个方法，踏踏实实做好每一件交付。不急着成交，比起一时的结果，我更在意每一次的用心。这一次付费，就能终身为您饰品提供服务，不管是日常佩戴还是慢慢保养，都有我帮你看顾。\n\n以前客户想买特别的饰品，常常不知道去哪里找，怕买到跟别人一样的款式，也不知道买完之后有没有人管。\n\n用对方法以后，自己挑一件就能启动，每一款的感觉都不一样的，戴上的时候，是真的喜欢自己。\n\n想定制属于你的那一条，可以直接发私信给我，我们慢慢聊。\n\n不求快，但求稳。", "tags": "JANSSECRET, babypearl, 定制珍珠, 珍珠项链, pearljewelry", "bait": false, "type": "Video", "likes": 33, "comments": 2, "er": 1.53, "followers": 2293, "date": "2026-11-03", "url": "https://www.instagram.com/p/DfRdRf1Izzd/", "video": true, "ratio": 0, "score": 1.7, "status": "未处理", "x": 1.1}, {"id": "De6a3HgofDH", "tracker": "QQ 竞对", "competitor": "janssecret.co", "caption": "繁星点点 Starlit✨✨\n\nBaby Pearl Bracelet | 3-4mm freshwater pearl\n\n#janssecret #bukitjalil珍珠工作室 #babypearl #珍珠", "transcript": "I promise I'll be yours Always and forever To the good and the bad For us we'll forget I wanna be with you for the...", "brk": "Hook类型: 情感共鸣/氛围感展示\n结构: 唯美BGM切入 → 特写展示珍珠细节 → 呼应浪漫承诺\n为什么火: 用细腻的手作质感与浪漫音乐戳中女性对精致配饰的向往\n改编角度: 针对40-45岁女高层或年轻粉丝，展示RM2500原创珍珠项链的手工细节与“终身服务”承诺，强化独一无二的情感价值。", "my": "总觉得少了一点专属自己的感觉，对吗？\n\n很多人以为，要找到真正合心意的饰品，一定要去大商场慢慢挑，或者花大把时间去专柜对比。\n\n其实不是，比起千篇一律的流水线款式，每一件作品有它自己的温度，才真的不一样。\n\n今天分享三个挑选原创设计的小方法。\n\n第一点，看细节是不是耐看。就像我们店里那款原创设计珍珠耳环，定价是 RM288，每一个珍珠都是精心挑过的。戴上去特别有节日气氛，细节真的特别经得起看。\n\n第二点，感受每一款的不一样。很多客户私信说很难选，其实每一款的感觉都不一样的，不用急着做决定。慢慢看，总能找到适合你的那一款。\n\n第三点，认准不撞款的用心。我们主打原创设计，每一件作品仅设计一件绝不雷同，戴出去不会和别人撞款。一次付费，还终身为您饰品提供服务，用的时间更安心。\n\n以前总觉得自己挑不到合适的首饰，总是随随便便买一个戴几天就放下。\n\n现在认真挑一件属于自己的原创设计，每次戴出门，心情真的特别好。\n\n如果你也想找一件不一样的饰品，可以私信联系我，或者来主页看看。\n\n慢慢来，是成年人难得的底气。", "tags": "janssecret, bukitjalil珍珠工作室, babypearl, 珍珠", "bait": false, "type": "Video", "likes": 25, "comments": 2, "er": 1.18, "followers": 2293, "date": "2026-10-25", "url": "https://www.instagram.com/p/De6a3HgofDH/", "video": true, "ratio": 0, "score": 1.35, "status": "未处理", "x": 0.9}, {"id": "DeZWSHQmuuk", "tracker": "QQ 竞对", "competitor": "janssecret.co", "caption": "第一次买珍珠，最多美女问的就是应该买几mm？🥹\n\n肯定我们要解决大家这个问题！\n\n低调日常 选👉🏻5-6mm \n✨也适合第一次戴珍珠耳钉、不懂入手哪一个\n✨因为他最百搭、也不会抢眼\n\n要一对什么场合都能戴的 选👉🏻7-8mm\n✨属于最适合女生“黄金size”\n✨不挑肤色、不挑脸型、不挑穿搭\n\n你get了吗？\n\n📍珍珠工作室：AURORA SOVO, Bukit Jalil\n📅周一 ～ 周日 10am ～ 7pm\n\n#珍珠工作室 #空姐素钉 #珍珠耳钉 #百搭珠宝", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 提出买珍珠尺寸的纠结点 → 给出5-6mm日常百搭款建议 → 给出7-8mm黄金尺寸建议\n为什么火: 精准解决新手买珍珠时的尺寸选择困难，干货实用且降低决策门槛。\n改编角度: 针对vJoie原创珍珠耳环（RM288），用“新手第一对珍珠怎么选”切入，强调原创不撞款。", "my": "第一次买原创设计珍珠，真的特别多人问我，到底应该怎么选尺寸🤭\n\n很多人以为，买珍珠一定要挑最贵最大的，或者干脆随便买一副戴着看。\n\n其实真的不用这样。每一款的感觉都不一样的，慢慢来，真的不用急。\n\n第一步，如果平时喜欢低调日常的风格，可以看看 RM88 的普通设计，或者选比较基础的款，戴起来特别百搭，也不会抢眼，特别适合第一次入手。\n\n第二步，如果想要一对什么场合都能戴的，可以看看 RM288 的原创设计珍珠耳环，细节真的很耐看，不挑肤色，也不挑穿搭，戴上去感觉特别不一样。\n\n第三步，如果想要更有质感的，可以看看 RM2500 的原创设计珍珠项链，每一件作品仅设计一件绝不雷同，戴着特别有底气，而且一次付费终身为您饰品提供服务。\n\n以前有个 40 到 45 岁女高层的女儿，看到模特儿分享我的作品，她就来找我下单，买了以后就成为了我的粉丝，每天都戴着出门。\n\n以前大家买饰品总是很纠结，不知道哪一款适合自己，买完也不知道找谁。现在挑一件自己喜欢的原创设计，认真对待每一位客户，踏踏实实做好每一件事。\n\n如果你也想挑一件属于自己的原创设计，可以直接私信我聊聊，我们慢慢来。\n\n不求快，但求稳。一步一步，把该做的做好。", "tags": "珍珠工作室, 空姐素钉, 珍珠耳钉, 百搭珠宝", "bait": false, "type": "Carousel", "likes": 18, "comments": 4, "er": 0.96, "followers": 2293, "date": "2026-10-12", "url": "https://www.instagram.com/p/DeZWSHQmuuk/", "video": false, "ratio": 0, "score": 1.31, "status": "未处理", "x": 0.9}, {"id": "DgJb52amGGK", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "We’re growing our team in Kuala Lumpur! ✨\n\nYUKIMOTO is looking for creative and motivated people to join us:\n• Social Media & Content Executive\n• Marketing Executive\n\nIf you’re interested in jewellery, storytelling and creating meaningful connections with our community, we’d love to hear from you.\n\nSend your CV to hrdepartment@yukimoto-official.com with the position you’re applying for in the subject line.\n\n#yukimoto #hiring #marketing", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 招聘信息发布 → 岗位需求说明 → 投递方式引导\n为什么火: 精准吸引对珠宝和社群运营感兴趣的求职者及同频粉丝关注。\n改编角度: 强调一人经营的真实感，以“寻找懂原创设计的同频伙伴”切入，展现品牌成长。", "my": "真的一直在想，为什么开个店，非要搞得那么累。\n很多人以为，想要做好自己的原创饰品，一定要有一整个团队，还要租很大的办公室，天天开会到深夜。\n其实真的不用，我是一个没有团队、主要靠自己经营的原创设计师。\n今天想分享三个我自己的日常习惯，真的能让一个人把事情慢慢做好。\n第一个，每一款设计都认真来。像我做原创设计珍珠耳环，定价在 RM288，每一款的感觉都不一样的，细节慢慢雕琢，不求快，但求稳。\n第二个，拍照不用谁同意，写字不用谁批准。自己挑一个时间，安安静静把作品拍好，把文字写好，这样的路，才真的属于你。\n第三个，不急着成交。比起一时的结果，我更在意每一次的用心与交付，认真对待每一位客户。\n以前总觉得，一个人做事会忙不过来，每天都在等别人，等别人有空，等别人点头，卡在原地特别累。\n现在放慢脚步，一步一步，把该做的做好，每一件作品都认真对待，反而觉得踏实了很多。\n如果你也喜欢这种安安静静做设计的感觉，可以私信我，看看我做的原创饰品。\n慢慢来，是成年人难得的底气。", "tags": "yukimoto, hiring, marketing", "bait": false, "type": "Carousel", "likes": 54, "comments": 2, "er": 0.55, "followers": 10178, "date": "2026-11-25", "url": "https://www.instagram.com/p/DgJb52amGGK/", "video": false, "ratio": 0, "score": 0.59, "status": "未处理", "x": 2.3}, {"id": "De_hiM1mG2e", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Old but gold. \n\n#BurmeseAmberDonutNecklace #BurmeseAmber #Yukimoto", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 展示经典设计 → 强调不撞款 → 引发复购收藏\n为什么火: 用极简高级的视觉和“Old but gold”触动了成熟女性对独特性与保值的追求\n改编角度: 结合40岁女高层粉丝审美，主打vJoie原创设计“不撞款”与珍珠项链的永恒高级感。", "my": "每一天都有人问我，原创设计到底要怎么坚持下去。\n很多人以为，要做原创，就得花大把钱开工作室，还要请一整个团队来帮手。\n其实不是这样的，真正能让你走得长远的，是你自己就能随时开始的事。\n今天想分享三个我自己的小方法，其实普通人也能慢慢来。\n第一个，挑一件你自己就能启动的事。像我做原创设计，拍照不用谁同意，写字不用谁批准。每一件作品仅设计一件绝不雷同，这样走出来的路才真的属于你。\n第二个，认真对待每一位客户。我是一个没有团队、主要靠自己经营的原创设计师，比起一时的成交，我更在意每一次的用心与交付，踏踏实实做好每一件事。\n第三个，给自己的生活留一点balance。就像有时候客户会问我，为什么饰品价格从普通的 RM88 到精致的 RM2500 都有，或者做小颜术和塑形的时候觉得过程有一点点酸痛，其实没关系，慢慢来，一点一点，这样生活和工作就平衡了。\n以前的我，也总想着要快，要赶上别人的节奏，结果把自己弄得特别累，还经常卡在原地不知道怎么办。\n懂得放慢脚步以后，不求快，但求稳，一步一步把该做的做好，反而每一天都过得很踏实。\n如果你也喜欢这种不一样的feel，可以私信我，或者直接来看看每一款都独一无二的原创设计。\n慢慢来，是成年人难得的底气。", "tags": "BurmeseAmberDonutNecklace, BurmeseAmber, Yukimoto", "bait": false, "type": "Carousel", "likes": 53, "comments": 0, "er": 0.52, "followers": 10178, "date": "2026-10-27", "url": "https://www.instagram.com/p/De_hiM1mG2e/", "video": false, "ratio": 0, "score": 0.52, "status": "未处理", "x": 2.0}, {"id": "DfbRmTRBHAk", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "As the sun goes down…\n\nGolden Hour has never been just about sunsets, gold tones, or warm light. It’s a study of rare moments—in nature, in light, and in life.\n\nWhen the right moment meets the right conditions.\n\nHere’s a fast glimpse into everything that took shape this month. 🌥\n\n#GoldenHour #Yukimoto", "transcript": "Trustee", "brk": "Hook类型: 氛围感/审美共鸣\n结构: 黄金时刻自然光影混剪 → 珍贵瞬间定格 → 月度作品快速闪现\n为什么火: 用极具电影感的Golden Hour视觉与高级文案，瞬间捕获追求生活美学的高端粉丝。\n改编角度: 结合vJoie原创独一无二的设计理念，展示夕阳下珍珠饰品的罕见光泽，吸引40岁高层审美女性。", "my": "每一件耳环，真的都不一样。\n\n很多人以为，挑饰品一定要去大商场，挑那种流水线生产、成千上万个人戴一样的款，才能找到好看的。\n\n其实真的不用，每一款的感觉都不一样的。\n\n慢慢来，是成年人难得的底气，今天带你看三个特别的设计。\n\n第一，原创设计的珍珠耳环，只要 RM288。每一款都是自己慢慢想、认真做出来的，细节特别耐看。戴上去感觉很不一样，一点也不怕跟别人撞款。\n\n第二，日常也能戴的普通设计，只要 RM88。不用花大钱，也能选到自己特别喜欢的款式，每一次出门，心情都特别好。\n\n第三，还有精致的珍珠项链，只要 RM2500。虽然需要一点预算，但真的特别用心，戴在身上，整个人感觉都不一样了。\n\n以前总觉得，挑饰品就要快，看中什么马上买，买回来又觉得没什么特别的，戴几次就放在那里。\n\n现在懂得了，不求快，但求稳。一步一步，把该做的做好，挑一件自己真正喜欢的、每一件作品仅设计一件绝不雷同的饰品，戴着才真的属于你。\n\n如果你也喜欢这种不一样的感觉，随时来找我。\n\n记得来坐坐，陪我一起过圣诞。", "tags": "GoldenHour, Yukimoto", "bait": false, "type": "Video", "likes": 42, "comments": 0, "er": 0.41, "followers": 10178, "date": "2026-11-07", "url": "https://www.instagram.com/p/DfbRmTRBHAk/", "video": true, "ratio": 0, "score": 0.41, "status": "未处理", "x": 1.6}, {"id": "DgB3K6nhyEX", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "This weekend, we invited our Yukimoto friends to take a little break from city life and reconnect with nature at Taman Tugu, Kuala Lumpur.\n\nTwo hours away from our phones. No rush, no distractions. Just a slow walk beneath the trees, the sounds of nature, and a moment to simply breathe.\n\nOne thought shared by Cole from Inner Light stayed with us: While there are many things in life we cannot control, we can always return to our breath. Sometimes, finding balance begins with something as simple as slowing down and taking a breath.\n\nAnd that's what Green means to us. A return to nature, a chance to find our own rhythm, and the space to grow again from within. \n\nThank you to everyone who spent their weekend morning with us, and to @innerlight_bycole for guiding us through this beautiful experience. 🤍\n\n#Yukimoto #Green", "transcript": "今天的這個活動呢我們的主題叫生呼吸就是森林的森然後呢 療癒時光我們都是在辦公室啊然後或者是在城市裡面但我們很少會有這樣的一個活動大家喜歡森林的嗎喜歡啊那你確定這個月我們UKIMOTO的Visual Language是GreenGreen其實它並不是一一上了就是你們看到的那些樹木Green Dandelion它可以是Green Birth感受一下你的身體跟手腳跟它連結在一起所有的東西都可以return back to original state謝謝你們來到我們這個禮拜謝謝你們", "brk": "Hook类型: 身份共鸣\n结构: 品牌活动纪要 → 学员真实反馈 → 品牌理念升华\n为什么火: 通过线下自然疗愈活动建立深度的情感连接，把品牌价值观转化为用户的精神共鸣。\n改编角度: 拍一场“饰品老粉闺蜜局”或“上门美骨前后自然放松”的私享慢生活Vlog，传递拒绝焦虑、找回原本状态的品牌主张。", "my": "每天在城市里面忙，真的特别容易觉得累，对吗。\n\n很多人以为，想要找到一点平衡，是不是一定要花很多时间去度假，或者去上什么很贵的课程。\n\n其实不是，慢慢来，真的不用急。\n\n第一，每天给自己留两分钟不看手机的时间，坐在桌子前面，闭上眼睛，深深吸气，慢慢吐气，把心里的压力一点一点放下来。\n\n第二，挑一件你自己就能启动的小事，比如认真写几个字，或者自己拍拍照，不用谁同意，写字不用谁批准，这样的路，才真的属于你。\n\n第三，觉得累的时候，不要勉强自己，给自己买一件喜欢的小东西，比如原创设计的珍珠耳环，每一个都特别耐看，戴上去感觉特别不一样。\n\n以前我也总是觉得很急，什么都要快，每天都被各种事情追着跑，心里特别慌，整个人感觉很不舒服。\n\n后来学会了慢慢来，不急着成交，比起一时的结果，我更在意每一次的用心与交付，每天踏踏实实做好每一件事，心里的感觉真的完全不一样了。\n\n如果你也觉得累了，想给自己挑一份特别的礼物，可以私信我，看看每一款不撞款的原创设计，我们慢慢来。\n\n不求快，但求稳。一步一步，把该做的做好。", "tags": "Yukimoto, Green", "bait": false, "type": "Video", "likes": 34, "comments": 0, "er": 0.33, "followers": 10178, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgB3K6nhyEX/", "video": true, "ratio": 0, "score": 0.33, "status": "未处理", "x": 1.3}, {"id": "DgrpvUChwjA", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Love the moments we gather to create something tangible with our hands, this is how Yukimoto expresses. More to come!🤍🌳\n\n#Yukimoto #Green #DIYWorkshop", "transcript": "For those who are new to Yuki Motto, we are a local artisan jewelry brand. And we work mainly with nature, gemstone, and pearls, bringing together the beauty of nature, craftsmanship, and design. So the inspiration behind today's workshop is green. So green is our monthly visual language for this month. To us, green is more than just a color. It represents rebirth, life, growth, renewal, and new beginnings. And since Christmas is just around the corner, we thought it would be nice to bring gemstone and plant together and create something special with our own hands. Just feel at ease, like feel at home, everything. Does it turn those related to Kakao be with you?", "brk": "Hook类型: 身份共鸣\n结构: 品牌自我介绍 → 传递自然美学与本月主题 → 呼吁动手创作与节日氛围\n为什么火: 用治愈的自然视觉和手作过程，吸引了追求生活质感与独特审美的受众。\n改编角度: 突出vJoie“每一款原创不撞款”的独特性，结合珍珠与大自然元素，强调一人匠心手作的温度与故事。", "my": "看到模特儿分享我的作品，40岁女高层直接下单了。\n\n很多人以为，要买很贵的品牌饰品，或者找大团队定制，才能找到不撞款的设计。\n\n其实不是，原创设计最重要的是用心。\n\n第一，每一款都是自己认真做的。没有团队，从设计到敲打都是自己来，珍珠耳环只要RM288，细节真的很耐看。\n\n第二，不急着追求快。慢慢来，比起一时的结果，我更在意每一次的用心与交付，不求快但求稳。\n\n第三，价格都是实在的。普通设计只要RM88，珍珠项链是RM2500，每一件作品仅设计一件绝不雷同。\n\n以前客户想找特别的饰品，常常在大商场看来看去，最后还是撞款。\n\n现在，来找我定制的客户，买完之后都变成了粉丝，戴着出门再也不怕跟别人一样。\n\n如果你也想要不一样的原创设计，可以直接私信我。\n\n慢慢来，是成年人难得的底气。", "tags": "Yukimoto, Green, DIYWorkshop", "bait": false, "type": "Video", "likes": 34, "comments": 0, "er": 0.33, "followers": 10178, "date": "2026-12-08", "url": "https://www.instagram.com/p/DgrpvUChwjA/", "video": true, "ratio": 0, "score": 0.33, "status": "未处理", "x": 1.3}, {"id": "DeZDzWpmH6i", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Josephine. She isn’t just wearing the light. She is the light.\n\n#JosephineCitrineEarStuds #Citrine #ClassicallyYours #Yukimoto", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 模特特写展示 → 优雅文案引导 → 品牌标签露出\n为什么火: 用高质感视觉与诗意文案塑造高级感，精准吸引追求独特品味的成熟女性。\n改编角度: 突出vJoie“原创设计不撞款”，展示40岁女高层佩戴珍珠耳环的光芒感，吸引高端客户。", "my": "45 岁女高层的女儿，为什么一看到这副耳环就直接下单？\n\n很多人以为，挑首饰一定要去商场挑很久，或者花大钱买那些大牌子的款式，才显得有气质。\n\n其实不是，真正懂生活的人，看的是细节和独一无二的感觉。\n\n我来分享 3 个挑首饰的小方法，每一款的感觉都不一样的。\n\n第一，选原创设计。每一件作品仅设计一件绝不雷同，戴出去不会跟别人撞款，感觉特别不一样。\n\n第二，看材质和细节。比如我们的珍珠耳环或戒指，细节真的很耐看，戴上去特别有气质，一点也不失精致感。\n\n第三，不用急着买贵的。像我们普通设计的款式只要 88，而珍珠耳环或戒指是 288，你可以根据自己的心意慢慢挑，不急着成交。\n\n【剪辑:这里放案例画面】\n有一个 40 到 45 岁女高层的 1 个女儿，看到模特儿分享我的作品，她就来找我下单，买了以后就成为了我的粉丝。\n\n以前挑首饰，总觉得要在商场慢慢挑，还怕跟别人撞款，最后买了一堆放在抽屉没戴过。现在懂得选原创设计的珍珠耳环，每一次戴出门，都觉得特别有自信。\n\n如果你也想找一件不撞款的原创饰品，可以直接私信我，看看现在还有哪些款式。\n\n每一款的感觉都不一样的 🤭", "tags": "JosephineCitrineEarStuds, Citrine, ClassicallyYours, Yukimoto", "bait": false, "type": "Carousel", "likes": 29, "comments": 0, "er": 0.28, "followers": 10178, "date": "2026-10-12", "url": "https://www.instagram.com/p/DeZDzWpmH6i/", "video": false, "ratio": 0, "score": 0.28, "status": "未处理", "x": 1.1}, {"id": "DgWtAf_TkAK", "tracker": "QQ 竞对", "competitor": "wanderlustandco", "caption": "HOLIDAY GIVEAWAY 🎁💋\n\na little gold, a little gloss! @wanderlustandco and @romibeautyclub are teaming up to treat 4 lucky winners to a jewelry and beauty bundle worth $110 each.\n\nwhat you’ll win:\n✨ Wanderlust + Co Huggies (worth $59)\n✨ ROMI Lip Treatment Repair Mask (worth $27)\n✨ ROMI Lip Treat Oil in Sheer Bliss (worth $24)\n\nhere’s how to enter:\n1. like this post & follow @wanderlustandco and @romibeautyclub\n2. tag 3 friends in the comments\n3. tell us your beauty or jewelry essential that you never leave home without\n4. bonus entry: share this post on your story & tag both brands\n\ngiveaway ends 6 december 2026. 4 lucky winners will be selected and contacted via DM.\n\ngood luck & happy holidays! 🤍", "transcript": "", "brk": "Hook类型: 福利诱饵/节日赠送\n结构: 节日礼品展示 → 联合抽奖规则 → 参与互动引导\n为什么火: 通过高颜值节日礼品包捆绑抽奖，以极低门槛激发海量点赞评论。\n改编角度: 联合本地美妆品牌推出“原创珍珠耳环+唇膏”节日宠粉抽奖，评论区留言必带随身饰品。", "my": "为什么总是觉得，身上戴的饰品少了一点感觉。\n\n很多人以为，要买到好看不撞款的饰品，一定要去大商场花大钱，或者一次买很多件来叠戴。\n\n其实真的不用，每一件作品，其实都有它自己的脾气和故事。\n\n第一步，先挑一件你自己就能启动的事，比如选一对 RM288 的原创设计珍珠耳环，真的，质感完全不一样，戴上去特别有细节，慢慢来，不用急着一次买一整套。\n\n第二步，认真对待每一次的佩戴，不管是 RM88 的普通设计，还是 RM2500 的珍珠项链，每一款的感觉都不一样的，细节也很耐看，慢慢去感受它在身上的feel。\n\n第三步，给自己多一点耐心，不用去和别人比较，拍照不用谁同意，写字不用谁批准，就像一次付费终身为您饰品提供服务这样，慢慢来，是成年人难得的底气。\n\n以前总是随便买一些容易褪色的饰品，戴几次就丢一边，觉得反正也不贵。\n\n现在懂得挑原创设计，每一款不撞款，不仅每天戴着心情不一样，而且真的很有质感。\n\n如果你也想找一件真正属于自己的原创设计，可以直接点私信来问我。\n\n每一款的感觉都不一样的 🤭", "tags": "", "bait": false, "type": "Image", "likes": -1, "comments": 319, "er": 0.09, "followers": 339220, "date": "2026-11-30", "url": "https://www.instagram.com/p/DgWtAf_TkAK/", "video": false, "ratio": 0, "score": 0.28, "status": "未处理", "x": 0}, {"id": "Dgl_vpaBpaw", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "The warmth of something handmade always hits different. 🤍\nThis Christmas, the best gift is one made with your own hands.\n\nJoin our Christmas Crystal Bracelet Workshop and design your own bracelet with festive charms, bead by bead. Keep it for yourself, or wrap it up for someone you love.\n\n📅 13 December 2026 (Sunday)\n🕑 2–4 PM\n📍 Yukimoto Bangsar\n\nSlide into our DMs for more info!\n\n#Yukimoto", "transcript": "This is Michelle. She's on a mission to find the perfect Christmas gift. But she's run out of gift ideas. What if she made the gifts herself?", "brk": "Hook类型: 痛点直击\n结构: 主角找礼物无果 → 尝试手作体验 → 展示精致成品\n为什么火: 精准切中节日送礼不知送什么痛点，手作过程治愈且具有情绪价值。\n改编角度: 针对40岁女高层或送礼人群，展示RM2500原创珍珠项链的纯手工温度，强调“不撞款的心意”。", "my": "上个月，有一个40岁的女高层，她的女儿看到我做的设计，就直接下单了。\n\n很多人以为，要送出特别的圣诞礼物，一定要去大商场挑很久，或者花大价钱买那些流水线出来的东西。\n\n其实不用。\n\n有时候，心意真的不在于多贵。\n\n第一，你可以选一件原创设计的珍珠耳环，只要288。每一款的感觉都不一样的，细节也很耐看，戴上去特别有节日气氛。\n\n第二，如果你想要更有心意一点，也可以看看RM88的普通设计，或者直接来挑一款绝不雷同的珍珠项链，只要2500。\n\n第三，觉得最近身体有点紧绷的话，也可以找我做一次纤脸，只要388，或者直接体验1288的小颜术。\n\n以前，大家总觉得送礼或者对自己好一点，是一件很难、很花时间的事，常常卡在不知道该选什么。\n\n现在，你可以慢慢来，不用急着决定。\n\n如果你想挑一件特别的饰品，或者了解更多，直接私信我。\n\n每一款的感觉都不一样的🤭", "tags": "Yukimoto", "bait": false, "type": "Video", "likes": 26, "comments": 0, "er": 0.26, "followers": 10178, "date": "2026-12-06", "url": "https://www.instagram.com/p/Dgl_vpaBpaw/", "video": true, "ratio": 0, "score": 0.26, "status": "未处理", "x": 1.0}, {"id": "DgREugomHeU", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Handcrafted for the Holidays ✨\nA Jewellery Making Workshop by Yukimoto\n\nWanna make your own gemstone jewellery this Christmas? 🎄 Join Michele for a cosy Sunday afternoon at Yukimoto Bangsar and discover what you can make beyond traditional beading.\n\nYou’ll learn how to choose gemstones, put colours and shapes together, and work with jewellery wire. Then you’ll bring your own design to life as a bracelet, a pair of earrings or a pendant to take home. Wear it over the holidays or wrap it up for someone you love. 🎁\n\n📅 13 December 2026 (Sunday)\n🕑 2–4 PM\n📍 Yukimoto Bangsar\n\nSave RM200 per person when you register before 1 December.\n\n♡ Classic · RM699 early bird (regular fee RM899)\nTake-home jewellery valued at RM1,699\n\n♡ Premium · RM1,299 early bird (regular fee RM1,499)\nTake-home jewellery valued at RM2,299\n\nWe’ll have all the materials and refreshments ready for you. DM us to save your seat and let us know which option you’d like.\n\nHandcrafted by you, treasured by you.\n\n#Yukimoto", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 节日手作活动预告 → 价值对比与早鸟优惠 → 引导私信报名\n为什么火: 精准切中圣诞节送礼与体验经济的需求，高性价比吸引手作爱好者。\n改编角度: 针对vJoie原创设计，推出“带妈妈/女儿一起来”的私密珠宝手作坊或上门美骨体验日。", "my": "买个 RM288 的珍珠耳环，真的需要考虑那么久吗。\n\n很多人以为，挑首饰一定要去大商场找大牌，或者花大把时间慢慢逛。\n\n其实真的不用，每一款的感觉都不一样的，挑你自己一眼喜欢的就好。\n\n今天分享三个挑选原创设计首饰的方法，陪你慢慢来。\n\n第一个方法，看细节。认真看看它的做工和设计，细节耐看的款式，戴上去才真的有不一样的 feel。\n\n第二个方法，看搭配。不用买太多，选一个适合自己的珍珠吊坠，只要 RM288，日常戴或者节日戴都特别合适。\n\n第三个方法，看心意。每一件作品仅设计一件绝不雷同，戴着它出门，不用担心跟别人撞款，感觉特别好。\n\n以前我也总觉得，挑饰品要挑很久，常常纠结半天都拿不定主意。\n\n用对了方法以后，挑自己真正喜欢的原创设计，不用急着成交，一步一步，把该做的做好。\n\n如果你也在找不撞款的原创饰品，可以来找我。\n\n每一款的感觉都不一样的 🤭", "tags": "Yukimoto", "bait": false, "type": "Carousel", "likes": 26, "comments": 0, "er": 0.26, "followers": 10178, "date": "2026-11-28", "url": "https://www.instagram.com/p/DgREugomHeU/", "video": false, "ratio": 0, "score": 0.26, "status": "未处理", "x": 1.0}, {"id": "Df1P_bAGNvN", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Sometimes, all you need is a shower morning, a quiet walk beneath the trees, or a weekend surrounded by nature.\n\nSave this for your next green escape.\n\n#Green #Yukimoto", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 场景带入 → 治愈画面 → 行动呼吁\n为什么火: 用大自然治愈系的生活美学切中都市女性对放松的渴望\n改编角度: 展示戴着vJoie独家原创珍珠项链在林间漫步，将饰品与松弛感生活方式绑定", "my": "有时候，你真的只是需要一个安安静静的早晨。\n\n很多人以为，想要找回一点自己的状态，一定要放下手头所有的工作，花大把的时间去很远的地方旅游，或者是做一整套昂贵的护理。\n\n其实不是，真正让整个人轻松下来的，往往是一些很小的事情。\n\n第一，早上给自己泡一杯热茶，慢慢喝完，先别急着看手机。花几分钟时间，感受一下手里杯子的温度，让心静下来，这样一整天的节奏才会慢慢找到平衡。\n\n第二，挑一个周末，戴上自己喜欢的那件原创设计珍珠耳环，价格是 RM288，出门去附近的树底下走一走。每一款的感觉都不一样的，摸摸珍珠的质感，看看树叶落下来的样子，不用跟谁说话，就陪着自己一会儿。\n\n第三，觉得累的时候，也可以预约一次上门的小颜术，价格是 RM1288，或者试试 RM388 的塑形纤脸。不用出门，在自己最熟悉的家里，安安静静躺一会儿，让脸部线条自然放松下来，整个人会觉得轻盈很多。\n\n以前有个 50 岁的朋友，知道我是美骨师，就叫我上门帮她做。她第一句问，要做多少次。其实不用想那么多，慢慢来，把该做的做好，顺其自然就好。\n\n以前总是急着等别人的消息，等别人点头，把自己搞得很累。\n\n用自己的节奏来生活以后，拍照不用谁同意，写字不用谁批准，这样的路，才真的属于你。\n\n如果你也想挑一件属于自己的小饰品，或者了解上门服务的细节，可以直接发信息来问我。\n\n慢慢来，是成年人难得的底气。", "tags": "Green, Yukimoto", "bait": false, "type": "Carousel", "likes": 25, "comments": 0, "er": 0.25, "followers": 10178, "date": "2026-11-17", "url": "https://www.instagram.com/p/Df1P_bAGNvN/", "video": false, "ratio": 0, "score": 0.25, "status": "未处理", "x": 1.0}, {"id": "DgwCdjcmPzp", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Holidays feel a little dull when you still have to work? Let‘s create something special this weekend!\n\nSwipe left to see what you get! 👈🏻\n\n📅 13 December 2026 (Sunday)\n🕑 2–4 PM\n📍 Yukimoto Bangsar\n\nRegistration closes this Fri, 11 Dec. \nDM ”HANDMADE“ to save your seat.\n\n#Yukimoto #DIYWorkshop", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 假期还在工作感无聊 → 邀请周末手作体验 → DM私信报名\n为什么火: 戳中假日工作族的精神内需，提供线下体验与情绪价值的解法\n改编角度: 针对华人女性，推出“周末不撞款珍珠饰品手作派对”，用体验带动RM288耳环及RM2500项链销售", "my": "假期还要加班，是不是觉得特别没意思。\n很多人以为，想要找回一点生活的质感，得去报很贵的班，或者把手头的东西全换掉。\n其实真的不用，有时候只是你太急了。\n想要慢下来，其实只要做好这三件事。\n第一件，挑一件自己就能启动的事。比如原创设计的珍珠耳环，只要 RM288 就能带走，拍照不用谁同意，写字不用谁批准，这样的路才真的属于你。\n第二件，认真对待每一天。每一款的感觉都不一样的，细节也很耐看，戴上去特别有节日气氛。慢慢来，是成年人难得的底气。\n第三件，不急着成交。比起一时的结果，我更在意每一次的用心与交付，踏踏实实做好每一件事。\n以前总觉得，靠别人太难了，你要等他有空，等他愿意，等他点头。\n现在明白，不求快，但求稳，一步一步把该做的做好，心里反而特别踏实。\n如果你也想挑一件属于自己的原创设计，可以直接私信我了解。\n慢慢来，是成年人难得的底气。", "tags": "Yukimoto, DIYWorkshop", "bait": false, "type": "Carousel", "likes": 22, "comments": 1, "er": 0.23, "followers": 10178, "date": "2026-12-10", "url": "https://www.instagram.com/p/DgwCdjcmPzp/", "video": false, "ratio": 0, "score": 0.25, "status": "未处理", "x": 1.0}, {"id": "Dejcec6h2W7", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Golden hour champagne glows by the shore.\n\n#ChampagneAkoya #ClassicallyYours #Yukimoto", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 黄金时刻海边特写 → 细腻特写珍珠光泽 → 品牌自然带出\n为什么火: 利用日落香槟金的氛围感与顶级Akoya珍珠交相辉映，触发对高品质生活向往\n改编角度: 针对40岁女高层，用马来西亚夕阳海景展示RM2500原创珍珠项链，强调“不撞款的独一无二”", "my": "海边落日金光配上香槟，真的特别有feel✨\n\n很多人以为，想要一件拿得出手、配得上自己的饰品，一定要去大商场花大钱，或者挑那些流水线批量做出来的爆款。\n\n其实不是这样的，真正有质感的搭配，往往是不撞款的。\n\n我是一个没有团队、主要靠自己经营的原创设计师，今天想跟你分享三个挑选饰品的小心思。\n\n第一，每一款的设计都要有它自己的特色。像我做的原创设计珍珠项链，价格是 RM2500，戴在身上的那种质感和细节，真的特别耐看，跟外面那些普通的完全不一样。\n\n第二，偶尔也可以给自己换一种不同风格的尝试。比如我们的原创设计珍珠耳环、戒指或者吊坠，价格是 RM288，配色和设计都特别丰富，戴上去节日气氛马上就出来了。\n\n第三，不用给自己太大压力，慢慢来。如果你喜欢比较日常、简单一点的风格，我们也有 RM88 的原创设计普通款，每一件都只有一件，绝不雷同，戴着拍照不用谁同意。\n\n我有一个 40 到 45 岁、身为公司女高层的客户，也是看中了这种独一无二的感觉。她看到模特儿分享我的作品就来找我下单，买了以后就成为了我的粉丝，到现在还是很喜欢。\n\n以前总觉得自己要将就，看到别人戴什么就买什么，结果总是容易撞款，而且戴不出自己的感觉。后来懂得了挑选真正用心做的原创设计，每一件都不一样，不仅自己戴着开心，也找到了真正属于自己的风格。\n\n如果你也想找一件属于自己的原创饰品，可以直接私信我，看看现在还有哪些款式。\n\n每一款的感觉都不一样的 🤭", "tags": "ChampagneAkoya, ClassicallyYours, Yukimoto", "bait": false, "type": "Video", "likes": 25, "comments": 0, "er": 0.25, "followers": 10178, "date": "2026-10-16", "url": "https://www.instagram.com/p/Dejcec6h2W7/", "video": true, "ratio": 0, "score": 0.25, "status": "未处理", "x": 1.0}, {"id": "Df9f7cVt2Pd", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "WHO SAYS A NECKLACE HAS TO STAY A NECKLACE? \n\nHere are 3 ways to style your Peridot Scarf Necklace. We don’t follow the dress code. We decide the dress code.\n\n#PeridotScarfNecklace #Peridot #Green #Yukimoto", "transcript": "Sometimes the best styling ideas come from doing things a little differently. Here are three ways to wear your Peridot scarf necklace. The choker, wrap it closer to the neck for a little statement. Perfect with an open neckline or your favorite everyday shirt. The bracelet. A little twist around your wrist. Wrap it around a few times and let your Peridot become an unexpected wrist detail. The tie necklace. Wear it long and let it hang like a tie. Pair it with a crisp shirt for a playful take on classic dressing.", "brk": "Hook类型: 反常识\n结构: 破除常规疑问（打破饰品定义） → 3种多变戴法展示（项链/手链/领带风） → 彰显独立态度（我们决定着装规则）\n为什么火: 用一物多用的实用价值配合打破常规的独立态度，精准击中注重个性表达的高端女性。\n改编角度: 针对RM2500的原创珍珠项链，拍摄一条“一条高定珍珠项链的3种奢华叠戴法”，突显独一无二与高性价比。", "my": "", "tags": "PeridotScarfNecklace, Peridot, Green, Yukimoto", "bait": false, "type": "Video", "likes": 25, "comments": 0, "er": 0.25, "followers": 10178, "date": "2026-11-20", "url": "https://www.instagram.com/p/Df9f7cVt2Pd/", "video": true, "ratio": 0, "score": 0.25, "status": "未处理", "x": 1.0}, {"id": "De1VunCGL-6", "tracker": "QQ 竞对", "competitor": "yukimoto_official", "caption": "Trick or Treat! 🍬🎃\nSpooky season has arrived, and Yukimoto is ready for the occasion! Guess who we just caught? A cutie-ghost 👻\n\nDrop by to snap your photos and catch the festive magic before it’s gone! \n\n#Yukimoto", "transcript": "", "brk": "Hook类型: 节日氛围/视觉悬念\n结构: 节日互动召唤 → 门店氛围展示 → 引导到店打卡\n为什么火: 结合节日热门IP与精美陈列，激发用户的拍照打卡欲。\n改编角度: 结合vJoie原创饰品与美骨师服务，推出万圣/节庆专属搭配与拍照福利吸引华人客户。", "my": "收到女儿看到模特儿分享我的作品的那一天，我真的特别感动。\n\n很多人以为，要买到特别的饰品，一定要去找什么大品牌，或者花很多冤枉钱。\n\n其实真的不用，每一款的感觉都不一样的。\n\n第一步，看看RM88的普通设计，细节也很耐看，戴上去特别有感觉。\n\n第二步，挑一件你自己就能启动的事，珍珠耳环只要RM288，每一件作品仅设计一件绝不雷同。\n\n第三步，慢慢来，认真对待每一位客户，一次付费终身为您饰品提供服务，一步一步把该做的做好。\n\n以前总觉得买饰品要等很久，或者很难选到不撞款的。\n\n现在每一款都是原创设计，不求快，但求稳。\n\n你想看哪一款，直接发信息给我，每一款的感觉都不一样的 🤭", "tags": "Yukimoto", "bait": false, "type": "Carousel", "likes": 23, "comments": 0, "er": 0.23, "followers": 10178, "date": "2026-10-23", "url": "https://www.instagram.com/p/De1VunCGL-6/", "video": false, "ratio": 0, "score": 0.23, "status": "未处理", "x": 0.9}, {"id": "Dex-bT5E7q5", "tracker": "QQ 竞对", "competitor": "wanderlustandco", "caption": "Chapter 8: Heirloom Era 🗝️🤍\n\n@wanderlustandco introduces a new collection of 14K solid gold fine jewelry with lab diamond & sculptural demi-fine designs 💎\n\nmade to become part of your personal archive, discover heirloom era via link in bio", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 情感故事引入 → 独家材质与工艺展示 → 引导点击购买\n为什么火: 用“传家宝”的概念赋予首饰情感价值，击中女性对永恒与独特审美的追求。\n改编角度: 强调vJoie原创设计不撞款，主打“独属于你的个人档案”珍珠项链，突出设计师一人精作的高级感。", "my": "很多人觉得，好看的配饰，一定要花大钱去外面买一整套。\n\n以为非得去专柜挑那些贵得吓人的大牌，或者盲目跟风买一堆容易褪色的快时尚，才能显得自己有品味。\n\n其实真的不用这样。\n\n挑首饰，最重要是找到自己的感觉，每一款的感觉都不一样的🤭。\n\n我们来慢慢看，第一步，先挑一件自己真正喜欢的设计。\n\n像我这里的原创设计，每一款不撞款，珍珠耳环只要 RM288，细节特别耐看。\n\n戴在身上，不仅有独特的味道，而且不会跟别人雷同，真的特别有节日气氛。\n\n第二步，不用一次买太多，慢慢来。\n\n你可以先从 RM88 的普通设计开始看起，或者看看 RM2500 的原创设计珍珠项链。\n\n每一件作品仅设计一件，绝不雷同，戴出去不用担心跟别人撞款。\n\n第三步，认真对待每一次的搭配。\n\n不用去管别人怎么说，拍照不用谁同意，写字不用谁批准，挑一件你自己就能启动的事，这样的路，才真的属于你。\n\n以前总觉得自己挑首饰很纠结，看来看去都差不多，买回来又觉得不耐看，最后只能闲置在抽屉里。\n\n用了现在的方法以后，每一件都有自己的特色，不仅耐看，而且是一次付费终身为您饰品提供服务，戴着特别安心。\n\n如果你也想找一件属于自己的原创设计，可以私信我了解。\n\n每一款的感觉都不一样的 🤭。", "tags": "", "bait": false, "type": "Carousel", "likes": -1, "comments": 4, "er": 0.0, "followers": 339220, "date": "2026-10-22", "url": "https://www.instagram.com/p/Dex-bT5E7q5/", "video": false, "ratio": 0, "score": 0.0, "status": "未处理", "x": 0}, {"id": "DgkhIqok2Hu", "tracker": "QQ 竞对", "competitor": "wanderlustandco", "caption": "ribbed gold, unexpected stone placements and a fresh take on the everyday hoop 👂🏼\nexplore our demi-fine earrings, link in bio", "transcript": "", "brk": "Hook类型: 展示成果\n结构: 细节特写视觉 → 独特工艺卖点 → 引导主页链接\n为什么火: 用高质感细节特写直击饰品控对「不撞款」和精致感的追求\n改编角度: 突出vJoie原创独家设计与不撞款珍珠细节，直击追求质感的40岁女高层粉丝痛点", "my": "每天挑耳环，怎么总是找不到那一款特别的。\n你以为，是要买很多对不同款式，每天换着搭，或者花大把时间去挑。\n其实真的不用，每一款的感觉都不一样的，慢慢来就好。\n第一步，挑一件你自己就能启动的事，比如选一对原创设计的珍珠耳环，只要 RM288 就能带走。拍照不用谁同意，写字不用谁批准，这样的路才真的属于你。\n第二步，不用急着一次买很多，每一款都有自己的特色，细节很耐看，戴上去特别有节日气氛。\n第三步，买回去之后不用担心保养，因为我们是一次付费，终身为您饰品提供服务，踏踏实实做好每一件。\n以前你可能觉得，挑首饰很难选，总是买到跟别人一样的款式，戴几天就腻了。\n现在用对了方法，选一件真正属于你的原创设计，真的特别有 feel，每一件作品仅设计一件绝不雷同。\n如果你也想挑一对不撞款的耳环，现在就直接私信我，看看今天还有哪些特别的款式。\n记得来坐坐，陪我一起过圣诞。", "tags": "", "bait": false, "type": "Carousel", "likes": -1, "comments": 2, "er": 0.0, "followers": 339220, "date": "2026-12-05", "url": "https://www.instagram.com/p/DgkhIqok2Hu/", "video": false, "ratio": 0, "score": 0.0, "status": "未处理", "x": 0}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://nklkbfaovyhhtemguwry.supabase.co';
+const ANON = 'sb_publishable_T6_VzLxoSvIy5pt8Vh4viw_gS6CTCos';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 12:12 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["yukimoto", 2]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
